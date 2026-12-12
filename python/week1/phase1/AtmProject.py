@@ -26,7 +26,7 @@ def create_user_pin(pin_value):
         print("You can not set pin to default value : 0000. use another pin")
         return success
     elif len(pin_value) < 4 or len(pin_value) > 4:
-        print("Print can only be 4 digits")
+        print("Pin can only be 4 digits")
         return success
     else:
         global pin 
@@ -78,7 +78,13 @@ def main():
     print("\t-----Welcome to your Atm Menu-----")
     print("You need to create pin to get access to the menu for transactions")
     pin_value = input("Enter your 4 digit pin. 0000 not accepted: ")
-    res = create_user_pin(pin_value)
+    res =create_user_pin(pin_value)
+    while res == False:
+        print("Invalid pin!");
+        pin_value = input("Enter your 4 digit pin. 0000 not accepted: ")
+        res =create_user_pin(pin_value)
+    
+    
     while res:
         print("\n\t-----Welcome to your Atm Menu-----\n")
         print("\t Enter choice to proceed\n")
