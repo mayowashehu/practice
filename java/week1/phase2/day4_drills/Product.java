@@ -45,6 +45,7 @@
       System.out.println("YOu can not give discount above 100%");
       return this.price;
     }
+    System.out.println("Discount added");
     return this.price-= this.price *  (discount/100.0);
    }
 
@@ -56,6 +57,7 @@
         return this.stock;
       }
       this.stock+=stock;
+      System.out.println("Stock updated succesfully to: " + this.stock);
       return this.stock;
    }
    
